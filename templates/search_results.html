@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>Search Results</h1>
+    <p>Showing results for query: "<strong>{{ query }}</strong>" and genre: "<strong>{{ genre }}</strong>"</p>
+    
+    {% if results %}
+        <ul class="book-list">
+        {% for book in results %}
+            <li class="book-item">
+                <a href="{{ url_for('book_detail', book_id=book.id) }}">
+                    <strong>{{ book.title }}</strong> by {{ book.author }}
+                </a>
+                <p><em>Genre: {{ book.genre }}</em></p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No books found matching your criteria.</p>
+    {% endif %}
+    <br>
+    <a href="{{ url_for('home') }}">&larr; Back to all books</a>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>Welcome to the Bookstore</h1>
+    <h2>Available Books</h2>
+
+    <!-- Search Form -->
+    <form action="{{ url_for('search') }}" method="get">
+        <div class="form-group">
+            <label for="query">Search by Title:</label>
+            <input type="text" id="query" name="query" placeholder="e.g., The Great Gatsby">
+        </div>
+        <div class="form-group">
+            <label for="genre">Filter by Genre:</label>
+            <input type="text" id="genre" name="genre" placeholder="e.g., Classic">
+        </div>
+        <button type="submit" class="btn">Search</button>
+    </form>
+    <hr>
+
+    <ul class="book-list">
+        {% for book in books %}
+            <li class="book-item">
+                <a href="{{ url_for('book_detail', book_id=book.id) }}">
+                    <strong>{{ book.title }}</strong> by {{ book.author }}
+                </a>
+                <p><em>Genre: {{ book.genre }}</em></p>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
